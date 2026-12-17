@@ -17,7 +17,7 @@ if grep -rn --include=*.html "TODO-CONFIRM" . ; then fail=1; else echo "none"; f
 
 echo
 echo "== Images the pages use =="
-for f in $(grep -oh 'assets/images/[A-Za-z0-9._-]*' index.html privacy.html work/index.html work/*/index.html areas/index.html areas/*/index.html | sort -u); do
+for f in $(grep -oh 'assets/images/[A-Za-z0-9._/-]*' index.html privacy.html work/index.html work/*/index.html areas/index.html areas/*/index.html | sort -u); do
   if [ -f "$f" ]; then echo "ok       $f"; else echo "MISSING  $f"; fail=1; fi
 done
 

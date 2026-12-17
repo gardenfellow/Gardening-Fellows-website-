@@ -52,7 +52,7 @@ header{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
 .hero-img{position:relative}
 .hero-img img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 60px rgba(0,0,0,.25)}
-.badge{position:absolute;left:-14px;bottom:28px;background:#fff;color:var(--ink);border-radius:14px;padding:14px 18px;box-shadow:0 12px 30px rgba(0,0,0,.2);font-weight:700;font-size:.95rem}
+.badge{display:block;text-decoration:none;transition:transform .15s,box-shadow .15s;position:absolute;left:-14px;bottom:28px;background:#fff;color:var(--ink);border-radius:14px;padding:14px 18px;box-shadow:0 12px 30px rgba(0,0,0,.2);font-weight:700;font-size:.95rem}
 @media(max-width:600px){.badge{left:10px}}
 .stars{color:#b87f00;letter-spacing:2px}
 .trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-weight:500;font-size:.95rem;list-style:none}
@@ -64,7 +64,7 @@ header{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff}
 .sec-head p{max-width:460px;color:var(--muted)}
 .cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .card{background:#fff;border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:10px;border:1px solid #dcdad3}
-.card .ico{width:46px;height:46px;border-radius:12px;background:var(--green-dark);color:#fff;display:grid;place-items:center;font-size:1.4rem}
+.card .ico{width:64px;height:64px;border-radius:14px;object-fit:cover;display:block}
 .card p{color:var(--muted);font-size:.96rem}
 .card a{margin-top:auto;font-weight:700;color:var(--green-dark);text-decoration:none}
 .card a:hover{text-decoration:underline}
@@ -241,3 +241,19 @@ details p{margin-top:8px}
 .related h2{margin-bottom:24px}
 .ba.fit img{aspect-ratio:auto;height:auto}
 .job-card img[src*="path-after"]{object-position:50% 20%}
+
+.badge small{display:block;font-weight:600;font-size:.78rem;color:var(--green,#187a40);max-height:0;overflow:hidden;opacity:0;transition:max-height .2s,opacity .2s}
+.badge:hover,.badge:focus-visible{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.28)}
+.badge:hover small,.badge:focus-visible small{max-height:24px;opacity:1}
+@media(hover:none){.badge small{max-height:24px;opacity:1}}
+
+.badge .b2{font-weight:600;font-size:.82rem;color:var(--muted,#555)}
+
+.photo-grid figure{position:relative}
+.xtag{position:absolute;top:10px;left:10px;background:#fff;color:var(--ink);font-weight:700;font-size:.72rem;letter-spacing:1.2px;text-transform:uppercase;padding:6px 10px;border-radius:300px}
+.xafter .xtag{background:var(--green-dark);color:#fff}
+
+.chip-main{background:var(--green-dark);color:#fff;font-weight:700}
+.chip-main a{color:#fff}
+.photo-grid.pairs{grid-template-columns:repeat(2,1fr)}
+.photo-grid img.wide{aspect-ratio:4/3}

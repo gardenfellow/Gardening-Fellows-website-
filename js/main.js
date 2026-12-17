@@ -44,7 +44,7 @@
         r.style.color = 'var(--green-dark)';
         r.textContent = 'Yes, we cover ' + raw.toUpperCase() + '. Get your free quote below.';
       } else {
-        r.textContent = 'That’s a bit outside our usual patch, but get in touch and we’ll let you know.';
+        r.textContent = 'We cover anywhere within about 45 minutes’ drive of Sheffield. You may well be in range, so get in touch and we’ll confirm.';
       }
     });
   }
@@ -82,10 +82,29 @@
       body: new FormData(form),
       headers: { 'Accept': 'application/json' }
     }).then(function (res) {
-      if (res.ok) { form.reset(); show(ok, 'Thanks! Tommy will be in touch, usually the same or next day. For a faster price, WhatsApp photos to 07715 820326.'); }
+      if (res.ok) { form.reset(); document.dispatchEvent(new Event('gf-form-sent')); show(ok, 'Thanks! Tommy will be in touch, usually the same or next day. For a faster price, WhatsApp photos to 07715 820326.'); }
       else { show(err, 'Something went wrong sending that. Please call or WhatsApp us on 07715 820326.'); }
     }).catch(function () {
       show(err, 'Couldn’t send that. Please check your connection, or call or WhatsApp us on 07715 820326.');
     }).then(function () { btn.disabled = false; });
   });
+})();
+
+
+/* Analytics: cookieless Umami, only loads if a Website ID is set in js/config.js. */
+(function () {
+  var a = (window.GF_CONFIG || {}).analytics;
+  if (!a || !a.websiteId) return;
+  var el = document.createElement('script');
+  el.defer = true; el.src = a.scriptUrl; el.setAttribute('data-website-id', a.websiteId);
+  document.head.appendChild(el);
+  function track(name) { if (window.umami && window.umami.track) window.umami.track(name); }
+  document.addEventListener('click', function (e) {
+    var l = e.target.closest && e.target.closest('a[href]'); if (!l) return;
+    var h = l.getAttribute('href');
+    if (h.indexOf('tel:') === 0) track('click-call');
+    else if (h.indexOf('wa.me') !== -1) track('click-whatsapp');
+    else if (h.indexOf('instagram.com') !== -1) track('click-instagram');
+  });
+  document.addEventListener('gf-form-sent', function () { track('quote-form-sent'); });
 })();
