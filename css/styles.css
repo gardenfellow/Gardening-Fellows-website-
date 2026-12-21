@@ -257,3 +257,15 @@ details p{margin-top:8px}
 .chip-main a{color:#fff}
 .photo-grid.pairs{grid-template-columns:repeat(2,1fr)}
 .photo-grid img.wide{aspect-ratio:4/3}
+
+/* stand-out tweaks 21 Dec */
+.badge .b2{font-weight:800;font-size:1.05rem;color:var(--ink);display:block;margin-top:2px}
+.creds{padding:40px 0}
+.cred-grid{align-items:start;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:18px}
+.cred{padding:14px 18px}
+.cred b{font-size:1.1rem;margin-bottom:2px}
+.cred span{font-size:.9rem}
+.cred-key{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 16px rgba(23,121,61,.28)}
+.cred-key b,.cred-key span{color:#fff}
+.cred-key span{font-weight:600}
+.trust .trust-key{font-weight:800}
