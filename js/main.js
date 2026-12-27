@@ -108,3 +108,54 @@
   });
   document.addEventListener('gf-form-sent', function () { track('quote-form-sent'); });
 })();
+
+
+/* Shows which advert a lead came from. No cookies, nothing saved on the visitor's device.
+   Reads the tags on the advert's link (utm_source, utm_medium, utm_campaign), carries them
+   from page to page in the links, and adds them to the quote form and WhatsApp message. */
+(function () {
+  var KEYS = ['utm_source', 'utm_medium', 'utm_campaign'];
+  var NAMES = { google: 'Google', facebook: 'Facebook', fb: 'Facebook', instagram: 'Instagram', ig: 'Instagram' };
+  var here = new URLSearchParams(location.search), tags = {};
+  KEYS.forEach(function (k) {
+    var v = (here.get(k) || '').toLowerCase().replace(/[^a-z0-9 _-]/g, '').slice(0, 60);
+    if (v) tags[k] = v;
+  });
+  var from = tags.utm_source;
+  var name = from ? (NAMES[from] || from) : '';
+  var label = from
+    ? name + ' ad' + (tags.utm_campaign ? ' (' + tags.utm_campaign + ')' : '')
+    : 'Not from a tagged ad';
+
+  /* quote form: extra lines in the Formspree email, and the source in its subject */
+  var form = document.getElementById('qf');
+  if (form) {
+    var add = function (field, value) {
+      var i = document.createElement('input');
+      i.type = 'hidden'; i.name = field; i.value = value;
+      form.appendChild(i);
+    };
+    add('lead_source', label);
+    KEYS.forEach(function (k) { if (tags[k]) add(k, tags[k]); });
+    if (from && form.elements['_subject']) {
+      form.elements['_subject'].value = 'New quote enquiry: ' + label;
+    }
+  }
+  if (!from) return;
+
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var u;
+    try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+    if (u.hostname === 'wa.me') {
+      /* WhatsApp: start the message with where they saw you */
+      if (!u.searchParams.has('text')) {
+        a.href = u.origin + u.pathname + '?text=' +
+          encodeURIComponent('Hi Tommy, I saw your ' + name + ' ad and I\'d like a quote.');
+      }
+    } else if (u.origin === location.origin && a.getAttribute('href').charAt(0) !== '#') {
+      /* links to your own pages: keep the tags on */
+      KEYS.forEach(function (k) { if (tags[k]) u.searchParams.set(k, tags[k]); });
+      a.href = u.href;
+    }
+  });
+})();
